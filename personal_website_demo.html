@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wenjing Huang — Product Manager for smart mobility, data products and cross-border projects.">
+  <title>Wenjing Huang — Product Manager</title>
+  <style>
+    :root {
+      --paper: #f5f2e9;
+      --paper-2: #ebeef0;
+      --ink: #13213f;
+      --muted: #626979;
+      --line: #c9c5b9;
+      --blue: #cbdce4;
+      --yellow: #e4b449;
+      --coral: #e66c4f;
+      --white: #fffdf7;
+      --shadow: 0 18px 50px rgba(19, 33, 63, .10);
+      --radius: 26px;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 5% 7%, rgba(228,180,73,.10), transparent 26rem),
+        var(--paper);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: .16;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img, svg { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+
+    .container { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.08; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; }
+    h2 { margin-bottom: 18px; font-size: clamp(2.25rem, 5vw, 4.5rem); letter-spacing: -.045em; }
+    h3 { font-size: 1.1rem; }
+    .lead { color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); }
+    .section { padding: 108px 0; position: relative; }
+    .section-head { max-width: 720px; margin-bottom: 50px; }
+    .section-number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 20px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font-family: var(--serif);
+    }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      width: 100%;
+      transition: .3s ease;
+    }
+    .site-header.scrolled {
+      background: rgba(245,242,233,.88);
+      box-shadow: 0 1px 0 rgba(19,33,63,.12);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.03em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      color: var(--white);
+      background: var(--ink);
+      border-radius: 50% 50% 45% 55%;
+      transform: rotate(-5deg);
+      font-family: var(--serif);
+      font-size: 1.05rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 19px; }
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -5px;
+      height: 2px;
+      background: var(--coral);
+      transition: right .25s ease;
+    }
+    .nav-links a:hover::after { right: 0; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn, .menu-btn {
+      min-width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: rgba(255,253,247,.5);
+      cursor: pointer;
+    }
+    .menu-btn { display: none; }
+
+    /* Hero */
+    .hero {
+      min-height: 800px;
+      padding: 145px 0 75px;
+      display: grid;
+      align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 70px;
+    }
+    .hero h1 {
+      max-width: 780px;
+      margin: 0 0 24px;
+      font-size: clamp(3.6rem, 8vw, 7.2rem);
+      letter-spacing: -.065em;
+    }
+    .hero h1 em { position: relative; color: var(--coral); font-weight: 500; }
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -3%;
+      bottom: .02em;
+      height: 10px;
+      border: 2px solid var(--yellow);
+      border-width: 0 0 2px;
+      border-radius: 50%;
+      transform: rotate(-2deg);
+    }
+    .hero-copy .lead { max-width: 640px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 30px 0; color: var(--muted); font-size: .88rem; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .9rem;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 5px 6px 0 var(--ink); }
+    .btn-primary { color: var(--white); background: var(--ink); }
+    .btn-accent { border-color: var(--coral); color: var(--white); background: var(--coral); }
+    .hero-art {
+      position: relative;
+      min-height: 530px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-art::before {
+      content: "";
+      position: absolute;
+      width: 82%;
+      aspect-ratio: 1;
+      background: var(--yellow);
+      border-radius: 44% 56% 62% 38% / 47% 38% 62% 53%;
+      transform: rotate(-7deg);
+    }
+    .hero-art svg { position: relative; z-index: 2; width: 94%; filter: drop-shadow(0 20px 12px rgba(19,33,63,.10)); }
+    .hero-photo {
+      position: relative;
+      z-index: 2;
+      width: min(104%, 560px);
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 50% 50%;
+      border: 1px solid var(--ink);
+      border-radius: 34px;
+      box-shadow: 0 22px 34px rgba(19,33,63,.18);
+    }
+    .hero-sticker {
+      position: absolute;
+      z-index: 3;
+      right: 2%;
+      bottom: 4%;
+      width: 122px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      background: var(--blue);
+      font-family: var(--serif);
+      font-size: .88rem;
+      text-align: center;
+      transform: rotate(7deg);
+    }
+    .scribble { position: absolute; color: var(--ink); opacity: .9; }
+    .scribble.one { top: 1%; right: 0; width: 90px; }
+    .scribble.two { bottom: 4%; left: -5%; width: 80px; transform: rotate(-20deg); }
+    .ticker {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: rgba(255,253,247,.55);
+    }
+    .ticker-track {
+      width: max-content;
+      padding: 13px 0;
+      display: flex;
+      gap: 32px;
+      animation: ticker 24s linear infinite;
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
+    .about-art {
+      min-height: 540px;
+      padding: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 48% 52% 45% 55% / 35% 45% 55% 65%;
+    }
+    .about-copy blockquote {
+      margin: 28px 0;
+      padding-left: 25px;
+      border-left: 4px solid var(--yellow);
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 3vw, 2.3rem);
+      line-height: 1.25;
+    }
+    .about-copy blockquote cite {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: .72rem;
+      font-style: normal;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 36px;
+    }
+    .fact { padding: 20px 14px; border-top: 1px solid var(--ink); }
+    .fact strong { display: block; font-family: var(--serif); font-size: 2.3rem; line-height: 1; }
+    .fact span { color: var(--muted); font-size: .78rem; }
+
+    /* Capabilities */
+    .capabilities { background: var(--ink); color: var(--white); }
+    .capabilities .eyebrow, .capabilities .lead { color: #b9c1d1; }
+    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cap-card {
+      min-height: 540px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      transition: transform .25s ease, background .25s ease;
+    }
+    .cap-card:hover { transform: translateY(-8px) rotate(-.3deg); background: rgba(255,255,255,.06); }
+    .cap-icon {
+      width: 86px;
+      height: 86px;
+      margin-bottom: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      border-radius: 47% 53% 41% 59%;
+    }
+    .cap-card:nth-child(1) .cap-icon { background: var(--yellow); }
+    .cap-card:nth-child(2) .cap-icon { background: var(--blue); }
+    .cap-card:nth-child(3) .cap-icon { background: var(--coral); }
+    .cap-card h3 { margin: 0 0 18px; font-family: var(--serif); font-size: 1.65rem; }
+    .cap-points { margin: 0; padding: 0; display: grid; gap: 13px; list-style: none; }
+    .cap-points li {
+      position: relative;
+      padding-left: 20px;
+      color: #c9d0dc;
+      font-size: .88rem;
+      line-height: 1.55;
+    }
+    .cap-points li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--yellow);
+      font-size: .75rem;
+    }
+
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .filter-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .filter-btn.active { border-color: var(--ink); color: var(--white); background: var(--ink); }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 18px;
+    }
+    .project-card {
+      position: relative;
+      min-width: 0;
+      min-height: 530px;
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .project-card:hover { transform: translateY(-7px); }
+    .project-card.hidden { display: none; }
+    .project-top { display: flex; justify-content: space-between; gap: 16px; }
+    .project-no { color: var(--muted); font-size: .78rem; font-weight: 800; letter-spacing: .08em; }
+    .tag {
+      height: fit-content;
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--blue);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .project-card h3 { margin: 27px 0 14px; font-family: var(--serif); font-size: clamp(1.35rem, 1.7vw, 1.8rem); }
+    .project-card p { color: var(--muted); font-size: .9rem; }
+    .project-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-size: .76rem; font-weight: 750; }
+    .project-stats span {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(245,242,233,.72);
+    }
+    .project-illustration { margin: auto auto 0; width: min(100%, 300px); height: 125px; }
+    .project-action {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      width: 47px;
+      height: 47px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .project-action:hover { color: var(--white); background: var(--coral); transform: rotate(45deg); }
+
+    /* Timeline */
+    .experience { background: var(--paper-2); }
+    .timeline { max-width: 900px; margin-left: auto; }
+    .timeline-item {
+      padding: 25px 0;
+      border-top: 1px solid var(--line);
+    }
+    .timeline-toggle {
+      width: 100%;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 24px;
+      align-items: start;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+    .timeline-date { color: var(--muted); font-size: .82rem; font-weight: 750; }
+    .timeline-title strong { display: block; margin-bottom: 5px; font-family: var(--serif); font-size: 1.35rem; }
+    .timeline-title span { color: var(--muted); font-size: .9rem; }
+    .timeline-logo {
+      width: 126px;
+      height: 32px;
+      margin: 0 0 12px;
+      display: block;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .timeline-plus { font-size: 1.7rem; transition: transform .2s ease; }
+    .timeline-item.open .timeline-plus { transform: rotate(45deg); }
+    .timeline-detail {
+      max-height: 0;
+      overflow: hidden;
+      padding-left: 174px;
+      color: var(--muted);
+      transition: max-height .35s ease, padding-top .35s ease;
+    }
+    .timeline-item.open .timeline-detail { max-height: 620px; padding-top: 18px; }
+    .timeline-points { margin: 0; padding: 0; display: grid; gap: 10px; list-style: none; }
+    .timeline-points li {
+      position: relative;
+      padding-left: 20px;
+      line-height: 1.55;
+    }
+    .timeline-points li::before {
+      content: "•";
+      position: absolute;
+      left: 2px;
+      color: var(--coral);
+      font-weight: 900;
+    }
+
+    /* Education */
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .education-card {
+      position: relative;
+      min-height: 330px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+    .education-card:nth-child(2) { background: var(--blue); }
+    .education-card:nth-child(2) .education-logo {
+      border-color: rgba(19,33,63,.14);
+      background: var(--blue);
+    }
+    .education-logo {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 76px;
+      height: 76px;
+      padding: 7px;
+      object-fit: contain;
+      border: 1px solid rgba(19,33,63,.14);
+      border-radius: 18px;
+      background: rgba(255,253,247,.78);
+    }
+    .education-year { color: var(--coral); font-size: .8rem; font-weight: 850; letter-spacing: .08em; }
+    .education-card h3 { max-width: calc(100% - 88px); margin: 32px 0 10px; font-family: var(--serif); font-size: 1.8rem; }
+    .education-card p { color: var(--muted); }
+    .education-school {
+      margin: 2px 0 18px;
+      padding-left: 12px;
+      border-left: 3px solid var(--yellow);
+      font-size: .82rem;
+      font-weight: 750;
+      line-height: 1.5;
+    }
+    .education-card:nth-child(2) .education-school { border-left-color: var(--coral); }
+    .education-meta { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(19,33,63,.25); font-size: .86rem; }
+
+    /* Skills & hobbies */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-pill {
+      padding: 10px 16px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--white);
+      font-size: .85rem;
+      font-weight: 750;
+      transition: .2s ease;
+    }
+    .skill-pill:hover { color: var(--white); background: var(--ink); transform: translateY(-3px); }
+    .language-list { display: grid; gap: 22px; }
+    .language-row { display: grid; grid-template-columns: 105px 1fr 48px; gap: 15px; align-items: center; }
+    .bar { height: 8px; overflow: hidden; border-radius: 10px; background: #dedbd2; }
+    .bar i { display: block; height: 100%; border-radius: inherit; background: var(--coral); transform-origin: left; animation: grow 1.2s ease both; }
+    @keyframes grow { from { transform: scaleX(0); } }
+    .hobby-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 44px; }
+    .hobby-card {
+      width: 100%;
+      min-height: 230px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      color: var(--ink);
+      background: var(--white);
+      font: inherit;
+      text-align: left;
+      transition: transform .25s ease;
+    }
+    button.hobby-card { cursor: pointer; }
+    .hobby-card:hover { transform: translateY(-6px) rotate(-.5deg); }
+    .hobby-card:nth-child(2) { background: var(--yellow); }
+    .hobby-card svg { width: 90px; height: 90px; }
+    .hobby-card h3 { margin: 20px 0 0; font-family: var(--serif); font-size: 1.45rem; }
+    .hobby-action { margin-top: 8px; color: var(--coral); font-size: .75rem; font-weight: 850; }
+
+    /* Contact */
+    .contact-card {
+      min-height: 470px;
+      padding: clamp(36px, 7vw, 78px);
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 60px;
+      align-items: center;
+      border-radius: 38px;
+      color: var(--white);
+      background: var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      right: -110px;
+      bottom: -160px;
+      border: 2px solid var(--yellow);
+      border-radius: 47% 53% 61% 39%;
+    }
+    .contact-card h2 { max-width: 700px; }
+    .contact-card p { color: #b9c1d1; }
+    .contact-links { display: grid; gap: 12px; position: relative; z-index: 2; }
+    .contact-link {
+      padding: 17px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.25);
+      font-weight: 750;
+    }
+    .contact-link:hover { color: var(--yellow); }
+    .contact-value { color: #dce1ea; font-size: .82rem; font-weight: 500; text-align: right; }
+    .download-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+    .download-btn {
+      padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 14px;
+      text-align: center;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .download-btn:hover { color: var(--ink); background: var(--yellow); border-color: var(--yellow); }
+    .copy-note { min-height: 24px; color: var(--yellow) !important; font-size: .82rem; }
+    footer { padding: 30px 0 45px; color: var(--muted); font-size: .8rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+    .back-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      color: var(--white);
+      background: var(--ink);
+      cursor: pointer;
+      transform: translateY(15px);
+      transition: .25s ease;
+    }
+    .back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Modal */
+    dialog {
+      width: min(700px, calc(100% - 30px));
+      padding: 0;
+      border: 0;
+      border-radius: 28px;
+      color: var(--ink);
+      background: var(--white);
+      box-shadow: 0 30px 100px rgba(0,0,0,.3);
+    }
+    dialog::backdrop { background: rgba(19,33,63,.64); backdrop-filter: blur(5px); }
+    .modal-inner { padding: clamp(28px, 5vw, 52px); position: relative; }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .modal-inner h3 { max-width: 570px; margin: 25px 0 15px; font-family: var(--serif); font-size: 2.3rem; }
+    .modal-meta { padding: 15px 0; margin: 20px 0; border-block: 1px solid var(--line); color: var(--muted); }
+    .modal-points { margin: 0; padding: 0; display: grid; gap: 12px; list-style: none; }
+    .modal-points li {
+      position: relative;
+      padding: 13px 16px 13px 42px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .modal-points li::before {
+      content: "✓";
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      color: var(--coral);
+      font-weight: 900;
+    }
+    .modal-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+    .modal-gallery figure { margin: 0; }
+    .modal-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 14px; }
+    .modal-gallery figcaption { margin-top: 6px; color: var(--muted); font-size: .75rem; }
+    #photoModal { width: min(920px, calc(100% - 30px)); }
+    .photo-feature { margin: 26px 0 0; }
+    .photo-stage { position: relative; display: grid; place-items: center; }
+    .photo-feature img {
+      width: 100%;
+      height: min(64vh, 600px);
+      display: block;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+    }
+    .photo-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.75);
+      border-radius: 50%;
+      color: var(--white);
+      background: rgba(19,33,63,.72);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .photo-nav:hover { background: var(--coral); transform: translateY(-50%) scale(1.06); }
+    .photo-nav.prev { left: 16px; }
+    .photo-nav.next { right: 16px; }
+    .photo-feature figcaption {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .photo-counter { margin-top: 8px; color: var(--muted); font-size: .76rem; font-weight: 800; text-align: center; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .hero .reveal { opacity: 1; transform: none; }
+
+    @media (max-width: 1100px) {
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card { min-height: 530px; }
+      .project-card h3 { font-size: clamp(1.55rem, 3vw, 2rem); }
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .skills-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero { padding-top: 120px; }
+      .hero-art { min-height: 430px; order: -1; }
+      .hero-art svg { width: min(430px, 95%); }
+      .about-art { min-height: 420px; }
+      .cap-grid { grid-template-columns: 1fr; }
+      .education-grid { grid-template-columns: 1fr; }
+      .cap-card { min-height: auto; }
+      .contact-card { gap: 25px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 26px, 1160px); }
+      .section { padding: 78px 0; }
+      .menu-btn { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 13px;
+        right: 13px;
+        padding: 20px;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .hero h1 { font-size: clamp(3.2rem, 16vw, 5rem); }
+      .hero-art { min-height: 350px; }
+      .hero-sticker { width: 94px; }
+      .facts { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 520px; }
+      .hobby-grid, .download-group { grid-template-columns: 1fr; }
+      .modal-gallery { grid-template-columns: 1fr; }
+      .timeline-toggle { grid-template-columns: 1fr auto; }
+      .timeline-date { grid-column: 1 / -1; }
+      .timeline-detail { padding-left: 0; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">WH</span><span>Wenjing Huang</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#profile" data-en="Profile" data-zh="个人简介">Profile</a>
+        <a href="#work" data-en="Projects" data-zh="项目经历">Projects</a>
+        <a href="#experience" data-en="Working Experience" data-zh="工作经历">Working Experience</a>
+        <a href="#education" data-en="Education" data-zh="教育背景">Education</a>
+        <a href="#hobbies" data-en="Personal Hobby" data-zh="个人兴趣">Personal Hobby</a>
+        <a href="#contact" data-en="Contact" data-zh="联系我">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">中</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-en="Hello · Nice to meet you" data-zh="你好 · 很高兴认识你">Hello · Nice to meet you</p>
+          <h1 data-en="Hi, this is <em>Carry!</em><br>Welcome to my website." data-zh="你好，我是<em>Carry！</em><br>欢迎来到我的个人网站。">Hi, this is <em>Carry!</em><br>Welcome to my website.</h1>
+          <p class="lead" data-en="I am an outstanding graduate of PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong." data-zh="我是香港理工大学测绘及地理资讯学理学硕士（地理资讯）优秀毕业生，本科主修信息与计算科学。现在从事产品经理工作，负责深港智慧交通与智慧城市相关解决方案。">I am an outstanding graduate of PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong.</p>
+          <div class="hero-meta">
+            <span><i class="dot"></i><span data-en="Wuhan → Beijing → Hong Kong → Shenzhen" data-zh="武汉 → 北京 → 香港 → 深圳">Wuhan → Beijing → Hong Kong → Shenzhen</span></span>
+            <span data-en="Fast learner · Adaptable · Delivery-minded" data-zh="快速学习 · 环境适应 · 结果导向">Fast learner · Adaptable · Delivery-minded</span>
+          </div>
+          <div class="buttons">
+            <a class="btn btn-primary" href="#profile" data-en="Explore my profile →" data-zh="查看我的简介 →">Explore my profile →</a>
+            <a class="btn" href="#contact" data-en="Let's connect" data-zh="与我联系">Let's connect</a>
+          </div>
+        </div>
+
+        <div class="hero-art reveal" aria-label="Portrait of Carry">
+          <img class="hero-photo" src="carry_profile_light.jpg" alt="Portrait of Carry">
+          <div class="hero-sticker" data-en="Open to<br>new ideas" data-zh="保持好奇<br>持续探索">Open to<br>new ideas</div>
+          <svg class="scribble one" viewBox="0 0 100 70" aria-hidden="true"><path d="M4 54C19 15 52 6 90 24M77 13l14 11-16 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+          <svg class="scribble two" viewBox="0 0 100 70" aria-hidden="true"><path d="M7 21c27-10 53-4 75 22M69 29l14 14-18 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>ADAPTABILITY ✦</span><span>FAST LEARNING ✦</span><span>PRODUCT DELIVERY ✦</span><span>CLIENT COMMUNICATION ✦</span><span>SMART MOBILITY ✦</span>
+        <span>ADAPTABILITY ✦</span><span>FAST LEARNING ✦</span><span>PRODUCT DELIVERY ✦</span><span>CLIENT COMMUNICATION ✦</span><span>SMART MOBILITY ✦</span>
+      </div>
+    </div>
+
+    <section class="section" id="profile">
+      <div class="container about-grid">
+        <div class="about-art reveal">
+          <svg viewBox="0 0 780 650" aria-hidden="true">
+            <!-- Accurate national and provincial boundaries based on the supplied reference -->
+            <image href="china_map_reference.png" x="0" y="0" width="780" height="570" opacity=".76" style="mix-blend-mode:multiply"/>
+
+            <!-- Dashed travel route: Wuhan → Beijing → Hong Kong → Shenzhen -->
+            <g fill="none" stroke="#e66c4f" stroke-width="4" stroke-linecap="round">
+              <path d="M524 350Q496 255 575 205" stroke-dasharray="10 11"/>
+              <path d="M575 205Q698 315 610 475" stroke-dasharray="10 11"/>
+              <path d="M610 475Q602 497 588 465" stroke-dasharray="7 8"/>
+            </g>
+
+            <!-- Clear top-view aircraft icons -->
+            <g fill="#e66c4f" stroke="#13213f" stroke-width="1.5">
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(525 263) rotate(30) scale(.75)"/>
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(655 327) rotate(150) scale(.75)"/>
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(599 481) rotate(-108) scale(.58)"/>
+            </g>
+
+            <!-- City landmark pins aligned to the reference map -->
+            <g stroke="#13213f" stroke-width="2.5" stroke-linejoin="round">
+              <g transform="translate(524 350)">
+                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#e4b449"/><circle r="5.5" fill="#fffdf7"/>
+              </g>
+              <g transform="translate(575 205)">
+                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#cbdce4"/><circle r="5.5" fill="#fffdf7"/>
+              </g>
+              <g transform="translate(610 475)">
+                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#e66c4f"/><circle r="5.5" fill="#fffdf7"/>
+              </g>
+              <g transform="translate(588 465)">
+                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#cbdce4"/><circle r="5.5" fill="#fffdf7"/>
+              </g>
+            </g>
+
+            <!-- Bilingual labels with a light halo for legibility -->
+            <g fill="#13213f" stroke="#fffdf7" stroke-width="6" paint-order="stroke" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800">
+              <text x="397" y="374">01 · Wuhan / 武汉</text>
+              <text x="425" y="188">02 · Beijing / 北京</text>
+              <text x="548" y="530">03 · Hong Kong / 香港</text>
+              <text x="410" y="464">04 · Shenzhen / 深圳</text>
+            </g>
+
+            <!-- Personal characteristics -->
+            <g font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">
+              <rect x="163" y="590" width="190" height="46" rx="23" fill="#e4b449" stroke="#13213f" stroke-width="2"/>
+              <text x="205" y="619" fill="#13213f">Independent</text>
+              <rect x="372" y="590" width="232" height="46" rx="23" fill="#cbdce4" stroke="#13213f" stroke-width="2"/>
+              <text x="416" y="619" fill="#13213f">Global-minded</text>
+            </g>
+          </svg>
+        </div>
+        <div class="about-copy reveal">
+          <span class="section-number">01</span>
+          <p class="eyebrow" data-en="About Wenjing / Carry" data-zh="关于黄文璟 / Carry">About Wenjing / Carry</p>
+          <h2 data-en="Learn fast.<br>Adapt early.<br>Deliver with care." data-zh="快速学习，<br>主动适应，<br>认真交付。">Learn fast.<br>Adapt early.<br>Deliver with care.</h2>
+          <p class="lead" data-en="I am Wenjing Huang, an outstanding graduate of the MSc in Geomatics (Geographic Information Systems) at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing)." data-zh="我是黄文璟，香港理工大学测绘及地理资讯学理学硕士（地理资讯）优秀毕业生，本科就读于中国矿业大学（北京）信息与计算科学专业。">I am Wenjing Huang, an outstanding graduate of the MSc in Geomatics (Geographic Information Systems) at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing).</p>
+          <p data-en="Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results." data-zh="从武汉出发，在北京、香港和深圳学习与工作，让我逐渐形成了跨地域、跨环境快速适应的能力。求学期间经历三次专业方向转换，并最终以优秀毕业生身份完成硕士学业，也进一步锻炼了快速学习、承压执行与结果负责的能力。">Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results.</p>
+          <blockquote data-en="“This world doesn't like those who are different. Don't let anyone tell you who you should be.”<cite>— Detroit: Become Human</cite>" data-zh="“这个世界并不喜欢与众不同的人。不要让任何人告诉你应该成为怎样的人。”<cite>— 《底特律：变人》</cite>">“This world doesn't like those who are different. Don't let anyone tell you who you should be.”<cite>— Detroit: Become Human</cite></blockquote>
+          <div class="facts">
+            <div class="fact"><strong>4</strong><span data-en="cities that shaped my perspective" data-zh="座城市塑造多元视角">cities that shaped my perspective</span></div>
+            <div class="fact"><strong>3×</strong><span data-en="academic transitions completed" data-zh="次专业方向转换">academic transitions completed</span></div>
+            <div class="fact"><strong>Dist.</strong><span data-en="PolyU outstanding graduate" data-zh="香港理工大学优秀毕业生">PolyU outstanding graduate</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section capabilities" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-number">02</span>
+          <p class="eyebrow" data-en="Personal qualities" data-zh="个人特质">Personal qualities</p>
+          <h2 data-en="Curious, global<br>and resilient." data-zh="善于学习，<br>拥有国际视野与韧性。">Curious, global<br>and resilient.</h2>
+          <p class="lead" data-en="Three qualities consistently demonstrated across academic transitions, internships, leadership activities and product work." data-zh="三项特质贯穿专业转换、实习实践、社团管理及产品工作。">Three qualities consistently demonstrated across academic transitions, internships, leadership activities and product work.</p>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card reveal">
+            <div class="cap-icon">
+              <svg width="58" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="10" y="12" width="40" height="36" rx="4"/><path d="M17 22h26M17 30h17M17 38h21"/><circle cx="44" cy="40" r="7" fill="#fffdf7"/></g></svg>
+            </div>
+            <h3 data-en="Strong learning agility" data-zh="学习能力强">Strong learning agility</h3>
+            <ul class="cap-points">
+              <li data-en="Studied across three disciplines: Environmental Engineering (School of Chemical & Environmental Engineering) → Information & Computing Science (School of Science) → Geomatics, Geographic Information Systems (Faculty of Construction and Environment)." data-zh="先后学习三个专业方向：环境工程（化学与环境工程学院）→ 信息与计算科学（理学院）→ 测绘及地理资讯学（地理资讯）（建筑与环境学院）。">Studied across three disciplines: Environmental Engineering (School of Chemical & Environmental Engineering) → Information & Computing Science (School of Science) → Geomatics, Geographic Information Systems (Faculty of Construction and Environment).</li>
+              <li data-en="Different course structures and assessment requirements developed the ability to absorb unfamiliar knowledge quickly and examine problems from scientific, quantitative and spatial perspectives." data-zh="不同课程体系与培养要求，锻炼了快速吸收新知识的能力，并形成科学、量化与空间等多角度思考方式。">Different course structures and assessment requirements developed the ability to absorb unfamiliar knowledge quickly and examine problems from scientific, quantitative and spatial perspectives.</li>
+              <li data-en="Internship learning covered GIS cleaning and standardisation at HDEC, negotiation and stakeholder communication at JPT, and full-stack development logic and product-component continuity at SUTPC." data-zh="实践学习覆盖华东院的 GIS 数据清洗与标准化、杰普特的谈判及沟通，以及深城交的全栈开发流程与产品组件连续性思考。">Internship learning covered GIS cleaning and standardisation at HDEC, negotiation and stakeholder communication at JPT, and full-stack development logic and product-component continuity at SUTPC.</li>
+            </ul>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-icon">
+              <svg width="58" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="17" cy="18" r="7"/><circle cx="43" cy="20" r="7"/><circle cx="30" cy="43" r="7"/><path d="M23 19l13 1M21 24l6 13M39 26l-6 11"/></g></svg>
+            </div>
+            <h3 data-en="Global perspective" data-zh="国际化视野">Global perspective</h3>
+            <ul class="cap-points">
+              <li data-en="Served as Head of the English Association's Speaking Department and led multiple English debate activities and English-language social games." data-zh="本科期间担任英语协会口语部部长，组织多场英语辩论活动及英文版狼人杀等趣味活动。">Served as Head of the English Association's Speaking Department and led multiple English debate activities and English-language social games.</li>
+              <li data-en="Developed team-management and programme-planning skills by coordinating members, activity formats and on-site responsibilities." data-zh="在成员协调、活动策划及现场分工中培养团队管理能力与全局意识。">Developed team-management and programme-planning skills by coordinating members, activity formats and on-site responsibilities.</li>
+              <li data-en="Built confidence in facilitating large groups, recovering quiet moments and introducing new topics quickly; later extended through cross-border projects and international delegation engagement." data-zh="能够在人多场景下迅速控场，并在冷场时及时承接和引导新话题；相关能力也延伸至跨境项目及国际访团接待。">Built confidence in facilitating large groups, recovering quiet moments and introducing new topics quickly; later extended through cross-border projects and international delegation engagement.</li>
+            </ul>
+          </article>
+          <article class="cap-card reveal">
+            <div class="cap-icon">
+              <svg width="58" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 47h41M14 43V31h8v12M27 43V19h8v24M40 43V10h8v33"/><path d="M13 25l12-8 11 2 13-11"/></g></svg>
+            </div>
+            <h3 data-en="Resilience under pressure" data-zh="抗压能力强">Resilience under pressure</h3>
+            <ul class="cap-points">
+              <li data-en="Frequent changes in academic disciplines required core concepts, tools and assessment expectations to be mastered within short transition periods." data-zh="求学期间专业方向多次变化，需要在较短转换周期内掌握核心概念、工具与考核要求。">Frequent changes in academic disciplines required core concepts, tools and assessment expectations to be mastered within short transition periods.</li>
+              <li data-en="Changing work priorities similarly required rapid acquisition of GIS, procurement, product and project-coordination knowledge." data-zh="工作主线的阶段性变化，也要求快速补充 GIS、采购、产品及项目协调等不同知识。">Changing work priorities similarly required rapid acquisition of GIS, procurement, product and project-coordination knowledge.</li>
+              <li data-en="Continued delivery across unfamiliar contexts demonstrates the ability to remain composed, organise priorities and move forward under time pressure." data-zh="在陌生领域持续完成交付，体现了在时间压力下保持稳定、组织优先级并持续推进的能力。">Continued delivery across unfamiliar contexts demonstrates the ability to remain composed, organise priorities and move forward under time pressure.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-number">03</span>
+          <p class="eyebrow" data-en="Selected projects" data-zh="精选项目">Selected projects</p>
+          <h2 data-en="Work with measurable<br>public impact." data-zh="创造可衡量的<br>公共价值。">Work with measurable<br>public impact.</h2>
+          <p class="lead" data-en="A first selection from my CV. More case-study detail can be added later." data-zh="首版内容取自现有简历，后续可继续补充完整案例。">A first selection from my CV. More case-study detail can be added later.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Project filters">
+          <button class="filter-btn active" data-filter="all" data-en="All" data-zh="全部">All</button>
+          <button class="filter-btn" data-filter="mobility" data-en="Mobility" data-zh="智慧交通">Mobility</button>
+          <button class="filter-btn" data-filter="data" data-en="Data & GIS" data-zh="数据与 GIS">Data & GIS</button>
+          <button class="filter-btn" data-filter="strategy" data-en="Strategy" data-zh="策划投标">Strategy</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="mobility data" data-project="tdas">
+            <div class="project-top"><span class="project-no">TD 51/2025</span><span class="tag">Mobility × Data</span></div>
+            <h3 data-en="Combined System Development Services of the Traffic Data Analytics System (TDAS)" data-zh="交通大数据分析系统（TDAS）综合系统开发服务">Combined System Development Services of the Traffic Data Analytics System (TDAS)</h3>
+            <p data-en="A combined development and maintenance programme that strengthens TDAS data access, model operations and dashboard capability while preparing the platform for broader smart-mobility use." data-zh="面向香港运输署的系统开发与运维升级，增强 TDAS 的数据访问、模型运行及可视化能力，并为更广泛的智慧出行应用打好基础。">A combined development and maintenance programme that strengthens TDAS data access, model operations and dashboard capability while preparing the platform for broader smart-mobility use.</p>
+            <div class="project-stats"><span data-en="Client · Transport Department, HKSARG" data-zh="客户 · 香港特别行政区政府运输署">Client · Transport Department, HKSARG</span><span data-en="Value · ≈4.56M" data-zh="金额 · 约456万">Value · ≈4.56M</span><span>Dec 2025 — Present</span></div>
+            <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
+              <g fill="none" stroke="#13213f" stroke-width="2.5" stroke-linejoin="round">
+                <rect x="28" y="14" width="304" height="121" rx="10" fill="#ebeef0"/>
+                <path d="M28 39h304M46 27h2M56 27h2M66 27h2"/>
+                <rect x="49" y="57" width="78" height="57" rx="4" fill="#cbdce4"/>
+                <path d="M61 98l16-21 15 13 23-25"/>
+                <rect x="145" y="57" width="164" height="20" rx="4" fill="#fffdf7"/>
+                <rect x="145" y="88" width="72" height="26" rx="4" fill="#e4b449"/>
+                <rect x="230" y="88" width="79" height="26" rx="4" fill="#e66c4f"/>
+              </g>
+            </svg>
+            <button class="project-action" aria-label="View TDAS details">↗</button>
+          </article>
+
+          <article class="project-card reveal" data-category="data" data-project="ghg">
+            <div class="project-top"><span class="project-no">SZDL2025000997</span><span class="tag">Carbon × GIS</span></div>
+            <h3 data-en="Shenzhen Municipal–District GHG Inventory Technical Services (2024)" data-zh="深圳市市区两级温室气体清单相关工作技术服务（2024年）">Shenzhen Municipal–District GHG Inventory Technical Services (2024)</h3>
+            <p data-en="A citywide accounting programme that consolidates energy-related emissions across Shenzhen and its 11 districts, complemented by spatial monitoring outputs for more granular carbon analysis." data-zh="面向深圳市及下辖 11 个区的能源活动碳排核算项目，在形成市区两级清单的同时，以空间化成果支持更精细的碳排分析。">A citywide accounting programme that consolidates energy-related emissions across Shenzhen and its 11 districts, complemented by spatial monitoring outputs for more granular carbon analysis.</p>
+            <div class="project-stats"><span data-en="Client · Shenzhen Ecology and Environment Bureau" data-zh="客户 · 深圳市生态环境局">Client · Shenzhen Ecology and Environment Bureau</span><span data-en="Value · ≈3.2M" data-zh="金额 · 约320万">Value · ≈3.2M</span><span>Jun 2026 — Present</span></div>
+            <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
+              <g fill="none" stroke="#13213f" stroke-width="2.5">
+                <path fill="#cbdce4" d="M47 119l20-67 61-24 58 19 61-27 66 38-12 66-87 12-79-7z"/>
+                <path d="M67 52l62 77M128 28l7 101M186 47l28 89M247 20l54 104M55 91l250-1M76 54l201 53"/>
+                <circle cx="214" cy="90" r="13" fill="#e66c4f"/><circle cx="135" cy="91" r="8" fill="#e4b449"/>
+              </g>
+            </svg>
+            <button class="project-action" aria-label="View GHG details">↗</button>
+          </article>
+
+          <article class="project-card reveal" data-category="strategy mobility" data-project="uav">
+            <div class="project-top"><span class="project-no">CE 18/2026 (CE)</span><span class="tag">UAV × AI</span></div>
+            <h3 data-en="Smart UAV Management System" data-zh="智慧无人机管理系统">Smart UAV Management System</h3>
+            <p data-en="A feasibility study for a centralised, cross-department UAV platform that combines AI-assisted analysis and automated workflows for emergency response, O&M and engineering surveys." data-zh="研究跨部门集中式无人机平台的建设可行性，将 AI 辅助分析与自动化流程用于应急响应、运维服务和工程测量。">A feasibility study for a centralised, cross-department UAV platform that combines AI-assisted analysis and automated workflows for emergency response, O&M and engineering surveys.</p>
+            <div class="project-stats"><span data-en="Client · CEDD, HKSARG" data-zh="客户 · 香港土木工程拓展署">Client · CEDD, HKSARG</span><span data-en="Value · Undisclosed" data-zh="金额 · 未披露">Value · Undisclosed</span><span>Jun 2026 — Jul 2026</span></div>
+            <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
+              <g fill="none" stroke="#13213f" stroke-width="2.5" stroke-linecap="round">
+                <path d="M145 71h70M165 57h30v29h-30zM180 57V39M158 89l-22 35M202 89l22 35"/>
+                <circle cx="122" cy="71" r="20" fill="#cbdce4"/><circle cx="238" cy="71" r="20" fill="#cbdce4"/>
+                <path d="M102 71h40M218 71h40M139 51l25 11M221 51l-25 11"/>
+                <path d="M38 126c45-26 85-26 121 0M204 126c47-31 86-30 119 0"/>
+                <path d="M276 29c19 8 31 22 36 43M298 27l-22 2 7 20"/>
+              </g>
+            </svg>
+            <button class="project-action" aria-label="View UAV details">↗</button>
+          </article>
+
+          <article class="project-card reveal" data-category="data mobility" data-project="bike">
+            <div class="project-top"><span class="project-no">Master's Thesis</span><span class="tag">Research × ML</span></div>
+            <h3 data-en="Urban Bike-Sharing Demand Prediction Considering Feature Representation in Continuous and Network Spaces" data-zh="顾及连续空间与网络空间特征表达的城市单车出行需求预测方法研究">Urban Bike-Sharing Demand Prediction Considering Feature Representation in Continuous and Network Spaces</h3>
+            <p data-en="A comparative spatiotemporal forecasting study that represents demand through both area-based grids and transport-network context, with the goal of supporting more responsive bike allocation." data-zh="从区域网格和交通网络两类空间语境刻画出行需求，对比多种时空预测方法，为更灵活的共享单车调配提供依据。">A comparative spatiotemporal forecasting study that represents demand through both area-based grids and transport-network context, with the goal of supporting more responsive bike allocation.</p>
+            <div class="project-stats"><span>Grid Prediction</span><span>CNN-LSTM</span><span>Machine Learning</span><span>Sharing Bikes</span></div>
+            <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
+              <g fill="none" stroke="#13213f" stroke-width="2.5">
+                <circle cx="91" cy="103" r="29" fill="#cbdce4"/><circle cx="202" cy="103" r="29" fill="#e4b449"/>
+                <path d="M91 103l35-53 37 53H91l34-28h77M126 50h27M163 103l-11-53M152 50l31-8"/>
+                <path d="M249 108h71M257 91h55M267 74h37M279 57h19"/>
+              </g>
+            </svg>
+            <button class="project-action" aria-label="View research details">↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-number">04</span>
+          <p class="eyebrow" data-en="Working experience" data-zh="工作经历">Working experience</p>
+          <h2 data-en="Where I learned<br>to make things happen." data-zh="在真实工作中，<br>推动事情发生。">Where I learned<br>to make things happen.</h2>
+        </div>
+        <div class="timeline reveal">
+          <article class="timeline-item open">
+            <button class="timeline-toggle" type="button">
+              <span class="timeline-date"><img class="timeline-logo" src="sutpc_logo.svg" alt="SUTPC company logo">Dec 2025 — Present</span>
+              <span class="timeline-title"><strong data-en="Shenzhen Urban Transport Technology Group Co., Ltd. (Stock Code: 201091.SZ)" data-zh="深城交科技集团股份有限公司（股票代码：201091.SZ）">Shenzhen Urban Transport Technology Group Co., Ltd. (Stock Code: 201091.SZ)</strong><span data-en="Product Manager · Hong Kong Digital Department" data-zh="产品经理 · 香港数科部">Product Manager · Hong Kong Digital Department</span></span>
+              <span class="timeline-plus">+</span>
+            </button>
+            <div class="timeline-detail">
+              <ul class="timeline-points">
+                <li data-en="Led page, feature and KPI-framework design for TDAS; produced PRDs, prototypes and specifications covering 58 indicators, 132 external data sources and responsive layouts." data-zh="负责 TDAS 页面功能与指标体系设计，输出 PRD、原型及需求文档，覆盖 58 项指标、132 项外部数据源及响应式页面。">Led page, feature and KPI-framework design for TDAS; produced PRDs, prototypes and specifications covering 58 indicators, 132 external data sources and responsive layouts.</li>
+                <li data-en="Coordinated Transport Department feedback and delivery priorities across front-end, back-end and data teams." data-zh="统筹香港运输署意见，并协调前端、后端及数据团队的需求优先级与交付节点。">Coordinated Transport Department feedback and delivery priorities across front-end, back-end and data teams.</li>
+                <li data-en="Undertook transportation-sector GHG calculations, report coordination and parcel-level carbon mapping for Shenzhen and Shenshan." data-zh="承担交通行业温室气体核算、报告统筹及深圳与深汕地块网格化碳排映射。">Undertook transportation-sector GHG calculations, report coordination and parcel-level carbon mapping for Shenzhen and Shenshan.</li>
+                <li data-en="Supported the CE 18/2026 UAV feasibility-study tender, Hong Kong exhibitions and international delegation engagement." data-zh="参与 CE 18/2026 无人机可行性研究投标，并支持香港展会及国际访团接待。">Supported the CE 18/2026 UAV feasibility-study tender, Hong Kong exhibitions and international delegation engagement.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <button class="timeline-toggle" type="button">
+              <span class="timeline-date"><img class="timeline-logo" src="jpt_logo.svg" alt="JPT company logo">Jul — Nov 2025</span>
+              <span class="timeline-title"><strong data-en="Shenzhen JPT Opto-Electronics Co., Ltd. (Stock Code: 688025)" data-zh="深圳市杰普特光电股份有限公司（股票代码：688025）">Shenzhen JPT Opto-Electronics Co., Ltd. (Stock Code: 688025)</strong><span data-en="Strategic Procurement Engineer Intern" data-zh="策略采购工程师（实习）">Strategic Procurement Engineer Intern</span></span>
+              <span class="timeline-plus">+</span>
+            </button>
+            <div class="timeline-detail">
+              <ul class="timeline-points">
+                <li data-en="Benchmarked competing suppliers and supported prototype procurement and batch-price negotiations for major enterprise projects, achieving up to 10% savings on selected materials." data-zh="开展竞品供应商分析，参与头部企业项目的样机采购及批量价格谈判，部分物料降本最高达 10%。">Benchmarked competing suppliers and supported prototype procurement and batch-price negotiations for major enterprise projects, achieving up to 10% savings on selected materials.</li>
+                <li data-en="Worked with PMC and R&D to forecast long-lead-time demand and establish bulk purchasing arrangements." data-zh="协同 PMC 与研发部门预测长交期物料需求，并推动批量备货与采购安排。">Worked with PMC and R&D to forecast long-lead-time demand and establish bulk purchasing arrangements.</li>
+                <li data-en="Managed daily communication with suppliers in Germany, France and South Korea to protect urgent project schedules." data-zh="负责德国、法国及韩国供应商日常沟通，保障紧急项目的交付进度。">Managed daily communication with suppliers in Germany, France and South Korea to protect urgent project schedules.</li>
+                <li data-en="Participated in the revision and legal review of international supplier procurement and maintenance agreements." data-zh="参与海外供应商采购合同及维修协议的修订与法务审核。">Participated in the revision and legal review of international supplier procurement and maintenance agreements.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <button class="timeline-toggle" type="button">
+              <span class="timeline-date"><img class="timeline-logo" src="hdec_logo.svg" alt="POWERCHINA HDEC company logo">Oct 2024 — Feb 2025</span>
+              <span class="timeline-title"><strong data-en="POWERCHINA HUADONG ENGINEERING CORPORATION LIMITED (HDEC)" data-zh="中国电建集团华东勘测设计研究院有限公司（中国电力建设集团旗下公司）">POWERCHINA HUADONG ENGINEERING CORPORATION LIMITED (HDEC)</strong><span data-en="GIS Data Engineering Intern" data-zh="GIS 数据处理工程师（实习）">GIS Data Engineering Intern</span></span>
+              <span class="timeline-plus">+</span>
+            </button>
+            <div class="timeline-detail">
+              <ul class="timeline-points">
+                <li data-en="Designed and verified a building coding system for Qianhai, integrated planning-management data and supported database standardisation." data-zh="设计并校核前海片区楼宇编码体系，整合规划管理数据并推动数据库标准化。">Designed and verified a building coding system for Qianhai, integrated planning-management data and supported database standardisation.</li>
+                <li data-en="Coordinated real-scene model acceptance and developed a reusable model-lightweighting workflow to improve online-platform performance." data-zh="对接实景模型验收，并开发可复用的模型轻量化流程，提升线上平台加载与操作表现。">Coordinated real-scene model acceptance and developed a reusable model-lightweighting workflow to improve online-platform performance.</li>
+                <li data-en="Learned essential Revit operations independently and created a Qianhai building texture library for cross-platform model use." data-zh="自学 Revit 基础操作，构建前海建筑贴图库，支持模型在不同平台中的调用。">Learned essential Revit operations independently and created a Qianhai building texture library for cross-platform model use.</li>
+                <li data-en="Documented solutions for display issues such as moiré patterns, enabling repeatable use by other team members." data-zh="沉淀摩尔纹等模型显示问题的处理方案，形成团队可复用的技术文档。">Documented solutions for display issues such as moiré patterns, enabling repeatable use by other team members.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-number">05</span>
+          <p class="eyebrow" data-en="Education" data-zh="教育背景">Education</p>
+          <h2 data-en="A quantitative foundation<br>with an urban lens." data-zh="以量化为基础，<br>以城市为视角。">A quantitative foundation<br>with an urban lens.</h2>
+        </div>
+        <div class="education-grid">
+          <article class="education-card reveal">
+            <img class="education-logo" src="PolyU_Logo.svg" alt="The Hong Kong Polytechnic University logo">
+            <span class="education-year">2023.09 — 2025.07</span>
+            <h3>The Hong Kong Polytechnic University</h3>
+            <p data-en="MSc in Geomatics (Geographic Information Systems) · Distinction" data-zh="测绘及地理资讯学理学硕士（地理资讯）· 优异">MSc in Geomatics (Geographic Information Systems) · Distinction</p>
+            <p class="education-school" data-en="Faculty of Construction and Environment · Department of Land Surveying and Geospatial Science" data-zh="建设及环境学院 · 土地测量及地理空间科学系">Faculty of Construction and Environment · Department of Land Surveying and Geospatial Science</p>
+            <div class="education-meta"><strong>GPA 3.65 / 4.3</strong><br><span data-en="Urban Informatics · Spatial Big Data Visualisation · Advanced GIS" data-zh="城市信息学 · 空间大数据可视化 · 高级 GIS">Urban Informatics · Spatial Big Data Visualisation · Advanced GIS</span></div>
+          </article>
+          <article class="education-card reveal">
+            <img class="education-logo" src="CUMTB_logo.svg" alt="China University of Mining and Technology (Beijing) logo">
+            <span class="education-year">2019.09 — 2023.07</span>
+            <h3>China University of Mining and Technology (Beijing)</h3>
+            <p data-en="BSc in Information & Computing Science" data-zh="信息与计算科学本科">BSc in Information & Computing Science</p>
+            <p class="education-school" data-en="School of Science" data-zh="理学院">School of Science</p>
+            <div class="education-meta"><strong>GPA 3.28 / 4.0</strong><br><span data-en="Operations Research · Financial Mathematics · Optimisation · Statistics" data-zh="运筹学 · 金融数学 · 最优化方法 · 数理统计">Operations Research · Financial Mathematics · Optimisation · Statistics</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hobbies">
+      <div class="container skills-grid">
+        <div class="reveal">
+          <span class="section-number">06</span>
+          <p class="eyebrow" data-en="Personal hobby" data-zh="个人兴趣">Personal hobby</p>
+          <h2 data-en="Life beyond<br>product roadmaps." data-zh="产品路线图之外，<br>也是生活。">Life beyond<br>product roadmaps.</h2>
+          <div class="hobby-grid">
+            <button class="hobby-card" id="photographyTrigger" type="button" aria-label="Open photography gallery">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#13213f" stroke-width="2.5"><rect x="12" y="28" width="76" height="54" rx="9"/><circle cx="50" cy="55" r="17" fill="#cbdce4"/><circle cx="50" cy="55" r="8"/><path d="M26 28l8-12h30l8 12M75 40h2"/></g></svg>
+              <h3 data-en="Photography" data-zh="摄影">Photography</h3>
+              <span class="hobby-action" data-en="View photo gallery ↗" data-zh="查看摄影作品 ↗">View photo gallery ↗</span>
+            </button>
+            <article class="hobby-card">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#13213f" stroke-width="2.5" stroke-linecap="round"><circle cx="52" cy="18" r="8"/><path d="M50 27l-9 25 20 13M43 39L25 54M48 34l20 12M42 52L27 82M60 65l20 20"/></g></svg>
+              <h3 data-en="Hip-hop dance" data-zh="Hip-hop 舞蹈">Hip-hop dance</h3>
+            </article>
+          </div>
+          <p class="eyebrow" data-en="Product toolkit" data-zh="产品工具箱">Product toolkit</p>
+          <div class="skill-cloud">
+            <span class="skill-pill">PRD & Requirements</span><span class="skill-pill">KPI Frameworks</span>
+            <span class="skill-pill">Python</span><span class="skill-pill">Tableau</span>
+            <span class="skill-pill">GIS / QGIS</span><span class="skill-pill">Cursor</span>
+            <span class="skill-pill">Data Visualisation</span>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow" data-en="Languages" data-zh="语言能力">Languages</p>
+          <div class="language-list">
+            <div class="language-row"><strong>Mandarin</strong><div class="bar"><i style="width:100%"></i></div><span>Native</span></div>
+            <div class="language-row"><strong>English</strong><div class="bar"><i style="width:88%"></i></div><span>7.0</span></div>
+            <div class="language-row"><strong>Cantonese</strong><div class="bar"><i style="width:38%"></i></div><span>Basic</span></div>
+          </div>
+          <svg viewBox="0 0 460 230" aria-hidden="true" style="margin-top:45px">
+            <g fill="none" stroke="#13213f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#cbdce4" d="M101 172c10-47 54-91 130-91s121 44 130 91z"/>
+              <path fill="#fffdf7" d="M133 80c18-40 55-60 99-60 47 0 82 22 98 60z"/>
+              <path d="M181 83c8 26 7 57-2 89M280 83c-7 27-6 56 1 89"/>
+              <path fill="#e4b449" d="M198 90h65v45h-65z"/>
+              <path d="M211 121l12-13 10 7 18-16"/>
+              <path d="M63 180h335"/>
+            </g>
+            <text x="151" y="211" fill="#13213f" font-family="Georgia" font-size="20">curious mind, practical hands</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow" data-en="07 · Contact" data-zh="07 · 联系我">07 · Contact</p>
+            <h2 data-en="Thanks for visiting.<br>Let's stay connected." data-zh="感谢你的浏览，<br>期待与你保持联系。">Thanks for visiting.<br>Let's stay connected.</h2>
+            <p data-en="I am always happy to exchange ideas about product management, smart transportation, smart city and cross-border collaboration." data-zh="欢迎与我交流产品管理、智慧交通、智慧城市及跨境协作相关的话题。">I am always happy to exchange ideas about product management, smart transportation, smart city and cross-border collaboration.</p>
+            <button class="btn btn-accent" id="copyEmail" type="button" data-en="Copy my email" data-zh="复制邮箱">Copy my email</button>
+            <p class="copy-note" id="copyNote" aria-live="polite"></p>
+          </div>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:carryhuang02@gmail.com"><span>Email</span><span class="contact-value">carryhuang02@gmail.com ↗</span></a>
+            <a class="contact-link" href="tel:+8619947571580"><span>Tel</span><span class="contact-value">+86 199 4757 1580 ↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/wenjing-huang-0601cheerup" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span class="contact-value">wenjing-huang-0601cheerup ↗</span></a>
+            <div class="download-group">
+              <a class="download-btn" href="黄文璟_产品经理简历（中文版）.pdf" download data-en="Download Chinese CV ↓" data-zh="下载中文简历 ↓">Download Chinese CV ↓</a>
+              <a class="download-btn" href="Wenjing Huang_Resume (English).pdf" download data-en="Download English CV ↓" data-zh="下载英文简历 ↓">Download English CV ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Wenjing Huang</span>
+      <span data-en="Designed with calm colours, clear structure and a little curiosity." data-zh="以舒适配色、清晰结构和一点好奇心设计。">Designed with calm colours, clear structure and a little curiosity.</span>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
+
+  <dialog id="projectModal">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <p class="eyebrow" id="modalEyebrow">My role</p>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-meta" id="modalMeta"></div>
+      <ul class="modal-points" id="modalBody"></ul>
+      <div class="modal-gallery" id="modalGallery" hidden></div>
+    </div>
+  </dialog>
+
+  <dialog id="photoModal">
+    <div class="modal-inner">
+      <button class="modal-close" id="photoModalClose" type="button" aria-label="Close photography gallery">×</button>
+      <p class="eyebrow" data-en="Photography collection" data-zh="摄影作品">Photography collection</p>
+      <h3 id="photoTitle">Zhuhai Sun and Moon Shell</h3>
+      <figure class="photo-feature">
+        <div class="photo-stage">
+          <button class="photo-nav prev" id="photoPrev" type="button" aria-label="Previous photograph">‹</button>
+          <img id="photoImage" src="photography_zhuhai_sun_moon_shell.jpg" alt="Zhuhai Sun and Moon Shell viewed from Jingshan Park">
+          <button class="photo-nav next" id="photoNext" type="button" aria-label="Next photograph">›</button>
+        </div>
+        <figcaption id="photoCaption">Zhuhai Sun and Moon Shell · Photographed from the summit of Jingshan Park, Zhuhai.</figcaption>
+        <div class="photo-counter" id="photoCounter">1 / 3</div>
+      </figure>
+    </div>
+  </dialog>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+    // Header, mobile navigation and back-to-top
+    const header = $("#header");
+    const backTop = $("#backTop");
+    const navLinks = $("#navLinks");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 20);
+      backTop.classList.toggle("show", window.scrollY > 650);
+    });
+    $("#menuBtn").addEventListener("click", () => navLinks.classList.toggle("open"));
+    $$("#navLinks a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Scroll reveal
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .12 });
+    $$(".reveal").forEach(el => revealObserver.observe(el));
+
+    // Bilingual toggle
+    let language = "en";
+    $("#langBtn").addEventListener("click", () => {
+      language = language === "en" ? "zh" : "en";
+      document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+      $$("[data-en][data-zh]").forEach(el => {
+        el.innerHTML = el.dataset[language];
+      });
+      $("#langBtn").textContent = language === "en" ? "中" : "EN";
+      if ($("#photoModal").open) renderPhoto();
+    });
+
+    // Project filters
+    $$(".filter-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        $$(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        $$(".project-card").forEach(card => {
+          const show = filter === "all" || card.dataset.category.includes(filter);
+          card.classList.toggle("hidden", !show);
+        });
+      });
+    });
+
+    // Project modal
+    const projects = {
+      tdas: {
+        en: {
+          title: "Combined System Development Services of the Traffic Data Analytics System (TDAS)",
+          meta: "TD 51/2025 · Transport Department, HKSARG · Value ≈ 4.56M · Dec 2025–Present",
+          points: [
+            "Translated Transport Department feedback into page structures, indicator logic, prototypes and delivery-ready requirements.",
+            "Designed search and query journeys covering 58 business indicators and 132 external data sources, including responsive-display requirements.",
+            "Coordinated priorities, dependencies and milestones across client, front-end, back-end and data teams."
+          ]
+        },
+        zh: {
+          title: "交通大数据分析系统（TDAS）综合系统开发服务",
+          meta: "TD 51/2025 · 香港特别行政区政府运输署 · 约456万 · 2025.12至今",
+          points: [
+            "将运输署意见转化为页面结构、指标逻辑、产品原型及可执行需求。",
+            "围绕 58 项业务指标与 132 项外部数据源设计搜索和查询路径，并明确响应式展示要求。",
+            "协调客户、前端、后端及数据团队的优先级、依赖关系与里程碑交付。"
+          ]
+        }
+      },
+      ghg: {
+        en: {
+          title: "Shenzhen Municipal–District GHG Inventory Technical Services (2024)",
+          meta: "SZDL2025000997 · Shenzhen Ecology and Environment Bureau · Value ≈ 3.2M · Jun 2026–Present",
+          points: [
+            "Undertook transportation-sector greenhouse-gas calculations and the review of supporting activity data.",
+            "Coordinated source-data validation and consolidated-report inputs with the Shenzhen Academy of Environmental Sciences.",
+            "Supported grid-based mapping of Shenzhen and Shenshan land parcels for finer-grained spatial carbon monitoring."
+          ]
+        },
+        zh: {
+          title: "深圳市市区两级温室气体清单相关工作技术服务（2024年）",
+          meta: "SZDL2025000997 · 深圳市生态环境局 · 约320万 · 2026.06至今",
+          points: [
+            "承担交通行业温室气体排放核算及相关活动数据复核。",
+            "对接深圳市环境科学研究院开展来源数据校验，并统筹综合报告输入。",
+            "参与深圳与深汕地块网格映射，支持更细空间尺度的碳排放监测。"
+          ]
+        }
+      },
+      uav: {
+        en: {
+          title: "Smart UAV Management System Feasibility Study",
+          meta: "CE 18/2026 (CE) · CEDD, HKSARG · Value undisclosed · Jun–Jul 2026",
+          points: [
+            "Coordinated communication between the consulting firm and the internal low-altitude-economy team to clarify the proposed technical direction.",
+            "Organised technical evidence, reference materials and supporting documents required for the tender submission.",
+            "Supported proposal drafting, solution framing and internal pricing coordination."
+          ]
+        },
+        zh: {
+          title: "智慧无人机管理系统可行性研究",
+          meta: "CE 18/2026 (CE) · 香港土木工程拓展署 · 金额未披露 · 2026.06–2026.07",
+          points: [
+            "协调顾问公司与内部低空经济团队沟通，明确拟议技术方案方向。",
+            "组织投标所需的技术依据、参考案例及配套证明材料。",
+            "参与标书编制、解决方案框架设计及内部报价协调。"
+          ]
+        }
+      },
+      bike: {
+        en: {
+          title: "Urban Bike-Sharing Demand Prediction Considering Feature Representation in Continuous and Network Spaces",
+          meta: "Master's thesis · Grid Prediction · CNN-LSTM · Machine Learning · Sharing Bikes",
+          points: [
+            "Converted bike GPS records into hourly demand surfaces based on equal-area spatial grids.",
+            "Developed and compared machine-learning and CNN-LSTM-based spatiotemporal models incorporating external factors and network-space context.",
+            "Evaluated model performance across full-day intervals and morning/evening peak periods.",
+            "Translated prediction results into city-specific recommendations for dynamic bike allocation."
+          ],
+          images: []
+        },
+        zh: {
+          title: "顾及连续空间与网络空间特征表达的城市单车出行需求预测方法研究",
+          meta: "硕士毕业论文 · Grid Prediction · CNN-LSTM · Machine Learning · Sharing Bikes",
+          points: [
+            "将单车 GPS 记录转换为基于等面积空间网格的小时级需求分布。",
+            "构建并对比融合外部因素与网络空间特征的机器学习及 CNN-LSTM 时空模型。",
+            "分别评估模型在全时段及早晚高峰场景下的预测表现。",
+            "根据预测结果形成面向不同城市的动态车辆调配建议。"
+          ],
+          images: []
+        }
+      }
+    };
+    const modal = $("#projectModal");
+    $$(".project-action").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.closest(".project-card").dataset.project;
+        const project = projects[id][language];
+        $("#modalTitle").textContent = project.title;
+        $("#modalMeta").textContent = project.meta;
+        const pointList = $("#modalBody");
+        pointList.innerHTML = "";
+        project.points.forEach(point => {
+          const item = document.createElement("li");
+          item.textContent = point;
+          pointList.appendChild(item);
+        });
+        $("#modalEyebrow").textContent = language === "en" ? "My role & contribution" : "我的职责与贡献";
+        const gallery = $("#modalGallery");
+        gallery.innerHTML = "";
+        const images = project.images || [];
+        gallery.hidden = images.length === 0;
+        images.forEach(image => {
+          const figure = document.createElement("figure");
+          const img = document.createElement("img");
+          const caption = document.createElement("figcaption");
+          img.src = image.src;
+          img.alt = image.alt || "";
+          img.loading = "lazy";
+          caption.textContent = image.caption || "";
+          figure.append(img, caption);
+          gallery.appendChild(figure);
+        });
+        modal.showModal();
+      });
+    });
+    $("#projectModal .modal-close").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => {
+      if (event.target === modal) modal.close();
+    });
+
+    // Photography gallery
+    const photoModal = $("#photoModal");
+    const photographs = [
+      {
+        src: "photography_zhuhai_sun_moon_shell.jpg",
+        en: {
+          title: "Zhuhai Sun and Moon Shell",
+          caption: "Zhuhai Sun and Moon Shell · Photographed from the summit of Jingshan Park, Zhuhai.",
+          alt: "Zhuhai Sun and Moon Shell viewed from Jingshan Park"
+        },
+        zh: {
+          title: "珠海日月贝",
+          caption: "作品名称：珠海日月贝 · 摄于珠海景山公园山顶。",
+          alt: "从珠海景山公园山顶拍摄的珠海日月贝"
+        }
+      },
+      {
+        src: "photography_polyu_library.jpg",
+        en: {
+          title: "A Corner of PolyU — Library",
+          caption: "A Corner of PolyU — Library · Photographed on The Hong Kong Polytechnic University campus.",
+          alt: "The Hong Kong Polytechnic University library and campus"
+        },
+        zh: {
+          title: "PolyU一角 — 图书馆",
+          caption: "作品名称：PolyU一角 — 图书馆 · 摄于香港理工大学校园。",
+          alt: "香港理工大学校园内的图书馆"
+        }
+      },
+      {
+        src: "photography_polyu_flower_wall.jpg",
+        en: {
+          title: "A Corner of PolyU — Flower Wall",
+          caption: "A Corner of PolyU — Flower Wall · Photographed on The Hong Kong Polytechnic University campus.",
+          alt: "Flower wall on The Hong Kong Polytechnic University campus"
+        },
+        zh: {
+          title: "PolyU一角 — 花墙",
+          caption: "作品名称：PolyU一角 — 花墙 · 摄于香港理工大学校园。",
+          alt: "香港理工大学校园内的花墙"
+        }
+      }
+    ];
+    let currentPhoto = 0;
+    function renderPhoto() {
+      const photograph = photographs[currentPhoto];
+      const copy = photograph[language];
+      $("#photoTitle").textContent = copy.title;
+      $("#photoImage").src = photograph.src;
+      $("#photoImage").alt = copy.alt;
+      $("#photoCaption").textContent = copy.caption;
+      $("#photoCounter").textContent = `${currentPhoto + 1} / ${photographs.length}`;
+    }
+    $("#photographyTrigger").addEventListener("click", () => {
+      currentPhoto = 0;
+      renderPhoto();
+      photoModal.showModal();
+    });
+    $("#photoPrev").addEventListener("click", () => {
+      currentPhoto = (currentPhoto - 1 + photographs.length) % photographs.length;
+      renderPhoto();
+    });
+    $("#photoNext").addEventListener("click", () => {
+      currentPhoto = (currentPhoto + 1) % photographs.length;
+      renderPhoto();
+    });
+    $("#photoModalClose").addEventListener("click", () => photoModal.close());
+    photoModal.addEventListener("click", event => {
+      if (event.target === photoModal) photoModal.close();
+    });
+    photoModal.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") $("#photoPrev").click();
+      if (event.key === "ArrowRight") $("#photoNext").click();
+    });
+
+    // Timeline accordion
+    $$(".timeline-toggle").forEach(toggle => {
+      toggle.addEventListener("click", () => toggle.closest(".timeline-item").classList.toggle("open"));
+    });
+
+    // Copy email
+    $("#copyEmail").addEventListener("click", async () => {
+      const email = "carryhuang02@gmail.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        $("#copyNote").textContent = language === "en" ? "Email copied — talk soon!" : "邮箱已复制，期待交流！";
+      } catch {
+        $("#copyNote").textContent = email;
+      }
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
