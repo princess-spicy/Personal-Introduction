@@ -265,14 +265,40 @@
     /* About */
     .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: center; }
     .about-art {
+      position: relative;
+      isolation: isolate;
       min-height: 540px;
       padding: 30px;
       display: grid;
       place-items: center;
-      background: var(--paper-2);
-      border: 1px solid var(--line);
-      border-radius: 48% 52% 45% 55% / 35% 45% 55% 65%;
+      background: #faf7ef;
+      border: 1px solid #d8d0c1;
+      border-radius: 28px 32px 26px 30px;
+      box-shadow: 0 8px 28px rgba(73, 60, 43, .035);
     }
+    .about-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: .25;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='.15'/%3E%3C/svg%3E");
+    }
+    .journey-map { width: 100%; overflow: visible; }
+    .journey-map .city-label {
+      fill: #26333e;
+      stroke: #faf7ef;
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+      paint-order: stroke;
+      font-family: Georgia, "Times New Roman", "SimSun", serif;
+      font-size: 23px;
+      font-weight: 400;
+    }
+    .journey-map .city-number { fill: #a55e49; font: 500 14px "Segoe UI", sans-serif; letter-spacing: 1px; }
+    .journey-map .city-zh { font-size: 17px; }
     .about-copy blockquote {
       margin: 28px 0;
       padding-left: 25px;
@@ -531,7 +557,8 @@
     }
     .skill-pill:hover { color: var(--white); background: var(--ink); transform: translateY(-3px); }
     .language-list { display: grid; gap: 22px; }
-    .language-row { display: grid; grid-template-columns: 105px 1fr 48px; gap: 15px; align-items: center; }
+    .language-row { display: grid; grid-template-columns: 105px minmax(0, 1fr) 88px; gap: 15px; align-items: center; }
+    .language-row > span { white-space: nowrap; }
     .bar { height: 8px; overflow: hidden; border-radius: 10px; background: #dedbd2; }
     .bar i { display: block; height: 100%; border-radius: inherit; background: var(--coral); transform-origin: left; animation: grow 1.2s ease both; }
     @keyframes grow { from { transform: scaleX(0); } }
@@ -796,7 +823,7 @@
         <div class="hero-copy reveal">
           <p class="eyebrow" data-en="Hello · Nice to meet you" data-zh="你好 · 很高兴认识你">Hello · Nice to meet you</p>
           <h1 data-en="Hi, this is <em>Carry!</em><br>Welcome to my website." data-zh="你好，我是<em>Carry！</em><br>欢迎来到我的个人网站。">Hi, this is <em>Carry!</em><br>Welcome to my website.</h1>
-          <p class="lead" data-en="I am an outstanding graduate of PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong." data-zh="我是香港理工大学测绘及地理资讯学理学硕士（地理资讯）优秀毕业生，本科主修信息与计算科学。现在从事产品经理工作，负责深港智慧交通与智慧城市相关解决方案。">I am an outstanding graduate of PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong.</p>
+          <p class="lead" data-en="I graduated with Distinction from PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong." data-zh="我以优异成绩（Distinction）完成香港理工大学测绘及地理资讯学理学硕士（地理资讯）学业，本科主修信息与计算科学。现在从事产品经理工作，负责深港智慧交通与智慧城市相关解决方案。">I graduated with Distinction from PolyU's MSc in Geomatics (Geographic Information Systems), with a quantitative background in Information & Computing Science. Now working as a Product Manager, I develop smart-transportation and smart-city solutions across Shenzhen and Hong Kong.</p>
           <div class="hero-meta">
             <span><i class="dot"></i><span data-en="Wuhan → Beijing → Hong Kong → Shenzhen" data-zh="武汉 → 北京 → 香港 → 深圳">Wuhan → Beijing → Hong Kong → Shenzhen</span></span>
             <span data-en="IANG visa · Eligible to work in Hong Kong" data-zh="持有香港 IANG 签证 · 可在港工作">IANG visa · Eligible to work in Hong Kong</span>
@@ -855,54 +882,62 @@
     <section class="section" id="profile">
       <div class="container about-grid">
         <div class="about-art reveal">
-          <svg viewBox="0 0 780 650" aria-hidden="true">
-            <!-- Accurate national and provincial boundaries based on the supplied reference -->
-            <image href="images/china_map_reference.png" x="0" y="0" width="780" height="570" opacity=".76" style="mix-blend-mode:multiply"/>
+          <svg class="journey-map" viewBox="0 0 780 650" role="img" aria-labelledby="journeyMapTitle journeyMapDescription">
+            <title id="journeyMapTitle">Wuhan → Beijing → Hong Kong → Shenzhen</title>
+            <desc id="journeyMapDescription">Four cities connected in the order of Carry's journey, on a map of China.</desc>
+            <!-- The reference map, city coordinates and travel curves retain their original geometry. -->
+            <image href="images/china_map_reference.png" x="0" y="0" width="780" height="570" opacity=".72"/>
 
-            <!-- Dashed travel route: Wuhan → Beijing → Hong Kong → Shenzhen -->
-            <g fill="none" stroke="#e66c4f" stroke-width="4" stroke-linecap="round">
-              <path d="M524 350Q496 255 575 205" stroke-dasharray="10 11"/>
-              <path d="M575 205Q698 315 610 475" stroke-dasharray="10 11"/>
-              <path d="M610 475Q602 497 588 465" stroke-dasharray="7 8"/>
+            <g data-map-routes="" fill="none" stroke="#b86e56" stroke-width="2.7" stroke-linecap="round">
+              <path d="M524 350Q496 255 575 205" stroke-dasharray="5 9"/>
+              <path d="M575 205Q698 315 610 475" stroke-dasharray="5 9"/>
+              <path d="M610 475Q602 497 588 465" stroke-dasharray="3 5"/>
             </g>
 
-            <!-- Clear top-view aircraft icons -->
-            <g fill="#e66c4f" stroke="#13213f" stroke-width="1.5">
-              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(525 263) rotate(30) scale(.75)"/>
-              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(655 327) rotate(150) scale(.75)"/>
-              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(599 481) rotate(-108) scale(.58)"/>
+            <g fill="#b86e56" stroke="#38424a" stroke-width="1.3" stroke-linejoin="round">
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(525 263) rotate(30) scale(.55)"/>
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(655 327) rotate(150) scale(.55)"/>
+              <path d="M0-17l5 12 17 6v4L5 3 3 17 0 20-3 17-5 3-22 5V1l17-6z" transform="translate(599 481) rotate(-108) scale(.3)"/>
             </g>
 
-            <!-- City landmark pins aligned to the reference map -->
-            <g stroke="#13213f" stroke-width="2.5" stroke-linejoin="round">
-              <g transform="translate(524 350)">
-                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#e4b449"/><circle r="5.5" fill="#fffdf7"/>
+            <!-- Small, slightly irregular ink-and-colour marks keep neighbouring cities distinct. -->
+            <g stroke="#38424a" stroke-width="1.5" stroke-linejoin="round">
+              <g data-city="wuhan" transform="translate(524 350)">
+                <circle r="11" fill="#faf7ef" stroke="none"/>
+                <path d="M-7.6 0C-8-4.7-4.1-8.2.3-7.8 5-8.2 8-4.3 7.8.3 8.2 4.9 4.2 8.1-.4 7.7-5.1 8.1-8 4-7.6 0Z" fill="#c8a460"/>
               </g>
-              <g transform="translate(575 205)">
-                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#cbdce4"/><circle r="5.5" fill="#fffdf7"/>
+              <g data-city="beijing" transform="translate(575 205)">
+                <circle r="11" fill="#faf7ef" stroke="none"/>
+                <path d="M-7.6 0C-8-4.7-4.1-8.2.3-7.8 5-8.2 8-4.3 7.8.3 8.2 4.9 4.2 8.1-.4 7.7-5.1 8.1-8 4-7.6 0Z" fill="#faf7ef"/>
+                <circle r="2.5" fill="#38424a" stroke="none"/>
               </g>
-              <g transform="translate(610 475)">
-                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#e66c4f"/><circle r="5.5" fill="#fffdf7"/>
+              <g data-city="hong-kong" transform="translate(610 475)">
+                <circle r="11" fill="#faf7ef" stroke="none"/>
+                <path d="M-7.6 0C-8-4.7-4.1-8.2.3-7.8 5-8.2 8-4.3 7.8.3 8.2 4.9 4.2 8.1-.4 7.7-5.1 8.1-8 4-7.6 0Z" fill="#b86e56"/>
               </g>
-              <g transform="translate(588 465)">
-                <path d="M0-16c-9 0-16 7-16 16 0 11 16 27 16 27S16 11 16 0C16-9 9-16 0-16z" fill="#cbdce4"/><circle r="5.5" fill="#fffdf7"/>
+              <g data-city="shenzhen" transform="translate(588 465)">
+                <circle r="11" fill="#faf7ef" stroke="none"/>
+                <path d="M-7.6 0C-8-4.7-4.1-8.2.3-7.8 5-8.2 8-4.3 7.8.3 8.2 4.9 4.2 8.1-.4 7.7-5.1 8.1-8 4-7.6 0Z" fill="#faf7ef"/>
+                <circle r="2.5" fill="#38424a" stroke="none"/>
               </g>
             </g>
 
-            <!-- Bilingual labels with a light halo for legibility -->
-            <g fill="#13213f" stroke="#fffdf7" stroke-width="6" paint-order="stroke" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800">
-              <text x="397" y="374">01 · Wuhan / 武汉</text>
-              <text x="425" y="188">02 · Beijing / 北京</text>
-              <text x="548" y="530">03 · Hong Kong / 香港</text>
-              <text x="410" y="464">04 · Shenzhen / 深圳</text>
+            <g class="city-label">
+              <text x="384" y="382"><tspan class="city-number">01</tspan><tspan dx="9">Wuhan</tspan><tspan class="city-zh" dx="8">武汉</tspan></text>
+              <text x="425" y="182"><tspan class="city-number">02</tspan><tspan dx="9">Beijing</tspan><tspan class="city-zh" dx="8">北京</tspan></text>
+              <text x="530" y="530"><tspan class="city-number">03</tspan><tspan dx="9">Hong Kong</tspan><tspan class="city-zh" dx="8">香港</tspan></text>
+              <text x="382" y="465"><tspan class="city-number">04</tspan><tspan dx="9">Shenzhen</tspan><tspan class="city-zh" dx="8">深圳</tspan></text>
+            </g>
+            <g fill="none" stroke="#a99e8b" stroke-width="1" stroke-linecap="round">
+              <path d="M610 488l7 15-7 6"/>
+              <path d="M567 465h9"/>
             </g>
 
-            <!-- Personal characteristics -->
-            <g font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">
-              <rect x="163" y="590" width="190" height="46" rx="23" fill="#e4b449" stroke="#13213f" stroke-width="2"/>
-              <text x="205" y="619" fill="#13213f">Independent</text>
-              <rect x="372" y="590" width="232" height="46" rx="23" fill="#cbdce4" stroke="#13213f" stroke-width="2"/>
-              <text x="416" y="619" fill="#13213f">Global-minded</text>
+            <g font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#38424a">
+              <path d="M184 591q74-2 147 0 22 0 22 21t-22 23q-74 2-147 0-21 0-21-22t21-22Z" fill="#f0e5ce" stroke="#c5b99f" stroke-width="1.2"/>
+              <text x="258" y="619" text-anchor="middle">Independent</text>
+              <path d="M395 591q91-2 186 0 23 0 23 22t-23 22q-93 2-186 0-23 0-23-22t23-22Z" fill="#eeeee5" stroke="#c8c6b8" stroke-width="1.2"/>
+              <text x="488" y="619" text-anchor="middle">Global-minded</text>
             </g>
           </svg>
         </div>
@@ -910,13 +945,13 @@
           <span class="section-number">02</span>
           <p class="eyebrow" data-en="About Wenjing / Carry" data-zh="关于黄文璟 / Carry">About Wenjing / Carry</p>
           <h2 data-en="Learn fast.<br>Adapt early.<br>Deliver with care." data-zh="快速学习，<br>主动适应，<br>认真交付。">Learn fast.<br>Adapt early.<br>Deliver with care.</h2>
-          <p class="lead" data-en="I am Wenjing Huang, an outstanding graduate of the MSc in Geomatics (Geographic Information Systems) at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing)." data-zh="我是黄文璟，香港理工大学测绘及地理资讯学理学硕士（地理资讯）优秀毕业生，本科就读于中国矿业大学（北京）信息与计算科学专业。">I am Wenjing Huang, an outstanding graduate of the MSc in Geomatics (Geographic Information Systems) at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing).</p>
-          <p data-en="Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results." data-zh="从武汉出发，在北京、香港和深圳学习与工作，让我逐渐形成了跨地域、跨环境快速适应的能力。求学期间经历三次专业方向转换，并最终以优秀毕业生身份完成硕士学业，也进一步锻炼了快速学习、承压执行与结果负责的能力。">Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results.</p>
+          <p class="lead" data-en="I am Wenjing Huang. I earned an MSc in Geomatics (Geographic Information Systems) with Distinction at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing)." data-zh="我是黄文璟，以优异成绩（Distinction）获得香港理工大学测绘及地理资讯学理学硕士（地理资讯）学位，本科就读于中国矿业大学（北京）信息与计算科学专业。">I am Wenjing Huang. I earned an MSc in Geomatics (Geographic Information Systems) with Distinction at The Hong Kong Polytechnic University, following a BSc in Information & Computing Science at China University of Mining and Technology (Beijing).</p>
+          <p data-en="Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with Distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results." data-zh="从武汉出发，在北京、香港和深圳学习与工作，让我逐渐形成了跨地域、跨环境快速适应的能力。求学期间经历三次专业方向转换，并最终以优异成绩（Distinction）完成硕士学业，也进一步锻炼了快速学习、承压执行与结果负责的能力。">Coming from Wuhan and studying or working in Beijing, Hong Kong and Shenzhen has built strong adaptability across northern, central and southern China. Moving through three academic disciplines while still graduating with Distinction further strengthened the ability to learn quickly, perform under pressure and remain accountable for results.</p>
           <blockquote data-en="“This world doesn't like those who are different. Don't let anyone tell you who you should be.”<cite>— Detroit: Become Human</cite>" data-zh="“这个世界并不喜欢与众不同的人。不要让任何人告诉你应该成为怎样的人。”<cite>— 《底特律：变人》</cite>">“This world doesn't like those who are different. Don't let anyone tell you who you should be.”<cite>— Detroit: Become Human</cite></blockquote>
           <div class="facts">
             <div class="fact"><strong>4</strong><span data-en="cities that shaped my perspective" data-zh="座城市塑造多元视角">cities that shaped my perspective</span></div>
             <div class="fact"><strong>3×</strong><span data-en="academic transitions completed" data-zh="次专业方向转换">academic transitions completed</span></div>
-            <div class="fact"><strong>Dist.</strong><span data-en="PolyU outstanding graduate" data-zh="香港理工大学优秀毕业生">PolyU outstanding graduate</span></div>
+            <div class="fact"><strong>Dist.</strong><span data-en="PolyU MSc with Distinction" data-zh="香港理工大学硕士 · 优异成绩">PolyU MSc with Distinction</span></div>
           </div>
         </div>
       </div>
@@ -1002,6 +1037,24 @@
             <button class="project-action" aria-label="View TDAS details">↗</button>
           </article>
 
+          <article class="project-card reveal" data-category="mobility data strategy" data-project="lcdm">
+            <div class="project-top"><span class="project-no">PRO/T261/26/CY</span><span class="tag">Airport × AI</span></div>
+            <h3 data-en="Hong Kong International Airport LCDM Platform" data-zh="香港国际机场陆侧协同决策（LCDM）平台">Hong Kong International Airport LCDM Platform</h3>
+            <p data-en="Tender-stage algorithm development, validation testing and demonstration preparation, covering video-based people and vehicle counting and multi-horizon flow forecasting." data-zh="参与投标阶段的算法开发、验证测试与演示准备，覆盖人车流视频计数、日夜间车辆分类及多时段流量预测。">Tender-stage algorithm development, validation testing and demonstration preparation, covering video-based people and vehicle counting and multi-horizon flow forecasting.</p>
+            <div class="project-stats"><span data-en="Procuring entity · Airport Authority Hong Kong" data-zh="招标方 · 香港机场管理局">Procuring entity · Airport Authority Hong Kong</span><span data-en="Stage · Tendering" data-zh="阶段 · 投标中">Stage · Tendering</span><span data-en="Aug 2026 — Present" data-zh="2026.08 — 至今">Aug 2026 — Present</span><span>Test D · MAPE 10.2%</span><span>Test E · MAPE 17.6% · GEH 1.54</span><span>Test F · MAPE 7.9% · GEH 1.25</span></div>
+            <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
+              <g fill="none" stroke="#13213f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                <rect x="24" y="45" width="154" height="83" rx="8" fill="#ebeef0"/>
+                <path d="M43 107l26-27 24 12 28-31 35 14" stroke="#e66c4f"/>
+                <path d="M43 117h113M43 60v57"/>
+                <path d="M218 128h112M250 128V80h34v48M241 58h52l-9 22h-34z" fill="#cbdce4"/>
+                <path d="M267 58V40M244 92h46"/>
+                <path d="M198 28l54 5 36-18 8 4-23 20 42 8-4 8-53-6-20 14-7-3 10-16-42-9z" fill="#e4b449"/>
+              </g>
+            </svg>
+            <button class="project-action" aria-label="View LCDM details" data-en="↗" data-zh="↗">↗</button>
+          </article>
+
           <article class="project-card reveal" data-category="data" data-project="ghg">
             <div class="project-top"><span class="project-no">SZDL2025000997</span><span class="tag">Carbon × GIS</span></div>
             <h3 data-en="Shenzhen Municipal–District GHG Inventory Technical Services (2024)" data-zh="深圳市市区两级温室气体清单相关工作技术服务（2024年）">Shenzhen Municipal–District GHG Inventory Technical Services (2024)</h3>
@@ -1021,7 +1074,7 @@
             <div class="project-top"><span class="project-no">CE 18/2026 (CE)</span><span class="tag">UAV × AI</span></div>
             <h3 data-en="Smart UAV Management System" data-zh="智慧无人机管理系统">Smart UAV Management System</h3>
             <p data-en="A feasibility study for a centralised, cross-department UAV platform that combines AI-assisted analysis and automated workflows for emergency response, O&M and engineering surveys." data-zh="研究跨部门集中式无人机平台的建设可行性，将 AI 辅助分析与自动化流程用于应急响应、运维服务和工程测量。">A feasibility study for a centralised, cross-department UAV platform that combines AI-assisted analysis and automated workflows for emergency response, O&M and engineering surveys.</p>
-            <div class="project-stats"><span data-en="Client · CEDD, HKSARG" data-zh="客户 · 香港土木工程拓展署">Client · CEDD, HKSARG</span><span data-en="Value · Undisclosed" data-zh="金额 · 未披露">Value · Undisclosed</span><span>Jun 2026 — Jul 2026</span></div>
+            <div class="project-stats"><span data-en="Client · CEDD, HKSARG" data-zh="客户 · 香港土木工程拓展署">Client · CEDD, HKSARG</span><span data-en="Status · Contract awarded" data-zh="状态 · 已中标">Status · Contract awarded</span><span data-en="Value · Undisclosed" data-zh="金额 · 未披露">Value · Undisclosed</span><span>Jun 2026 — Jul 2026</span></div>
             <svg class="project-illustration" viewBox="0 0 360 150" aria-hidden="true">
               <g fill="none" stroke="#13213f" stroke-width="2.5" stroke-linecap="round">
                 <path d="M145 71h70M165 57h30v29h-30zM180 57V39M158 89l-22 35M202 89l22 35"/>
@@ -1071,7 +1124,8 @@
                 <li data-en="Led page, feature and KPI-framework design for TDAS; produced PRDs, prototypes and specifications covering 58 indicators, 132 external data sources and responsive layouts." data-zh="负责 TDAS 页面功能与指标体系设计，输出 PRD、原型及需求文档，覆盖 58 项指标、132 项外部数据源及响应式页面。">Led page, feature and KPI-framework design for TDAS; produced PRDs, prototypes and specifications covering 58 indicators, 132 external data sources and responsive layouts.</li>
                 <li data-en="Coordinated Transport Department feedback and delivery priorities across front-end, back-end and data teams." data-zh="统筹香港运输署意见，并协调前端、后端及数据团队的需求优先级与交付节点。">Coordinated Transport Department feedback and delivery priorities across front-end, back-end and data teams.</li>
                 <li data-en="Undertook transportation-sector GHG calculations, report coordination and parcel-level carbon mapping for Shenzhen and Shenshan." data-zh="承担交通行业温室气体核算、报告统筹及深圳与深汕地块网格化碳排映射。">Undertook transportation-sector GHG calculations, report coordination and parcel-level carbon mapping for Shenzhen and Shenshan.</li>
-                <li data-en="Supported the CE 18/2026 UAV feasibility-study tender, Hong Kong exhibitions and international delegation engagement." data-zh="参与 CE 18/2026 无人机可行性研究投标，并支持香港展会及国际访团接待。">Supported the CE 18/2026 UAV feasibility-study tender, Hong Kong exhibitions and international delegation engagement.</li>
+                <li data-en="Developed and optimised Cases D/E/F flow forecasting for the HKIA LCDM platform tender; organised validation testing and demonstration preparation, and supported Cases A/B/C video analytics testing, visual annotation and executable packaging." data-zh="负责香港机场 LCDM 平台投标阶段 Case D/E/F 流量预测算法开发与优化，组织验证测试与演示准备，并参与 Case A/B/C 视频分析测试、图形标注及 EXE 打包支持。">Developed and optimised Cases D/E/F flow forecasting for the HKIA LCDM platform tender; organised validation testing and demonstration preparation, and supported Cases A/B/C video analytics testing, visual annotation and executable packaging.</li>
+                <li data-en="Supported the CE 18/2026 UAV feasibility-study tender (contract awarded), Hong Kong exhibitions and international delegation engagement." data-zh="参与 CE 18/2026 无人机可行性研究投标（已中标），并支持香港展会及国际访团接待。">Supported the CE 18/2026 UAV feasibility-study tender (contract awarded), Hong Kong exhibitions and international delegation engagement.</li>
               </ul>
             </div>
           </article>
@@ -1138,7 +1192,7 @@
           <p class="eyebrow" data-en="Languages" data-zh="语言能力">Languages</p>
           <div class="language-list">
             <div class="language-row"><strong>Mandarin</strong><div class="bar"><i style="width:100%"></i></div><span>Native</span></div>
-            <div class="language-row"><strong>English</strong><div class="bar"><i style="width:88%"></i></div><span>7.0</span></div>
+            <div class="language-row"><strong>English</strong><div class="bar"><i style="width:88%"></i></div><span>IELTS 7.0</span></div>
             <div class="language-row"><strong>Cantonese</strong><div class="bar"><i style="width:38%"></i></div><span>Basic</span></div>
           </div>
           <svg viewBox="0 0 460 230" aria-hidden="true" style="margin-top:45px">
@@ -1292,6 +1346,28 @@
           ]
         }
       },
+      lcdm: {
+        en: {
+          title: "Hong Kong International Airport LCDM Platform — Tender-stage Algorithm Development & Demonstration",
+          meta: "PRO/T261/26/CY · Airport Authority Hong Kong · Tendering · Aug 2026–Present",
+          points: [
+            "Developed and optimised people and vehicle flow forecasting for Cases D/E/F, combining historical flows, flight information and calendar features using seasonal baselines, XGBoost and histogram-based gradient boosting in an ensemble and residual-correction framework.",
+            "Organised tender-stage validation testing and demonstration preparation, covering taxi-station people counts, daytime/nighttime vehicle classification and counting, and multi-horizon flow forecasting.",
+            "Validation accuracy: Test D hourly people counts — MAPE 10.2%; Test E 15-minute vehicle counts — MAPE 17.6%, GEH 1.54; Test F hourly vehicle counts — MAPE 7.9%, GEH 1.25.",
+            "Participated in video analytics testing and visual annotation for Cases A/B/C; assisted colleagues in packaging algorithms as Windows executables to simplify setup and enable wider testing."
+          ]
+        },
+        zh: {
+          title: "香港国际机场陆侧协同决策（LCDM）平台——投标阶段算法开发与演示验证",
+          meta: "PRO/T261/26/CY · 香港机场管理局 · 投标中 · 2026.08至今",
+          points: [
+            "负责 Case D/E/F 人车流预测算法开发与优化，融合历史流量、航班及日历特征，采用历史周期基线、XGBoost 与直方图梯度提升树构建集成预测及残差修正框架。",
+            "组织机场项目投标阶段的算法验证测试与演示准备，覆盖出租车站人流统计、日夜间车辆分类计数及多时段流量预测。",
+            "验证测试精度：Test D 断面小时客流 MAPE 10.2%；Test E 断面15分钟车流 MAPE 17.6%、GEH 1.54；Test F 断面小时车流 MAPE 7.9%、GEH 1.25。",
+            "参与 Case A/B/C 视频分析算法测试及图形标注，协助同事将算法打包为 Windows EXE 程序，降低环境配置门槛，支持更广泛的测试。"
+          ]
+        }
+      },
       ghg: {
         en: {
           title: "Shenzhen Municipal–District GHG Inventory Technical Services (2024)",
@@ -1315,7 +1391,7 @@
       uav: {
         en: {
           title: "Smart UAV Management System Feasibility Study",
-          meta: "CE 18/2026 (CE) · CEDD, HKSARG · Value undisclosed · Jun–Jul 2026",
+          meta: "CE 18/2026 (CE) · CEDD, HKSARG · Contract awarded · Value undisclosed · Jun–Jul 2026",
           points: [
             "Coordinated communication between the consulting firm and the internal low-altitude-economy team to clarify the proposed technical direction.",
             "Organised technical evidence, reference materials and supporting documents required for the tender submission.",
@@ -1324,7 +1400,7 @@
         },
         zh: {
           title: "智慧无人机管理系统可行性研究",
-          meta: "CE 18/2026 (CE) · 香港土木工程拓展署 · 金额未披露 · 2026.06–2026.07",
+          meta: "CE 18/2026 (CE) · 香港土木工程拓展署 · 已中标 · 金额未披露 · 2026.06–2026.07",
           points: [
             "协调顾问公司与内部低空经济团队沟通，明确拟议技术方案方向。",
             "组织投标所需的技术依据、参考案例及配套证明材料。",
